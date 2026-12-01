@@ -14,7 +14,7 @@ namespace SBS_Flow.Application.ServiceExpenses.Queries.GetServiceExpenses
             CancellationToken cancellationToken)
         {
             var page = await expenses.GetPagedAsync(
-                new GetServiceExpensesSpecification(query.Parameters.Id),                
+                new GetServiceExpensesSpecification(query.Parameters.Id),
                 query.Parameters.Page,
                 query.Parameters.PageSize,
                 cancellationToken);

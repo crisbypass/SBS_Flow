@@ -1,9 +1,7 @@
 using Microsoft.AspNetCore.Antiforgery;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Cors.Infrastructure;
 using Microsoft.AspNetCore.Mvc.ApiExplorer;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Options;
 using SBS_Flow.Application;
 using SBS_Flow.Application.Abstractions.Security.Authentication;
@@ -104,7 +102,7 @@ builder.Services.AddCors()
                     .WithExposedHeaders(
                     sessionInfo.Value.AntiForgeryCsrfToken,
                     sessionInfo.Value.SessionCookieIssuedAt,
-                    sessionInfo.Value.SessionCookieExpiresAt                    
+                    sessionInfo.Value.SessionCookieExpiresAt
                     );
             });
         });

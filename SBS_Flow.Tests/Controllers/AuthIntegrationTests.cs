@@ -511,7 +511,7 @@ namespace SBS_Flow.Tests.Controllers
 
         public void Dispose()
         {
-            _httpClient.Dispose();            
+            _httpClient.Dispose();
         }
     }
 
