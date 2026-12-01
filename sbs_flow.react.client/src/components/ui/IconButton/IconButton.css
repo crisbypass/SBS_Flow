@@ -1,0 +1,67 @@
+
+/* ========================================
+   Icon button
+======================================== */
+
+.icon-button {
+    display: inline-flex;
+    flex: 0 0 36px;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid rgba(194, 207, 221, 0.8);
+    border-radius: var(--radius-md);
+    background: var(--surface-metallic);
+    color: var(--color-text-secondary);
+    box-shadow: var(--shadow-soft);
+    cursor: pointer;
+    transition: color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+    /* Hover */
+
+    .icon-button:hover:not(:disabled) {
+        border-color: rgba(127, 169, 214, 0.65);
+        background: rgba(127, 169, 214, 0.10);
+        color: var(--color-primary);
+        box-shadow: var(--shadow-raised-hover);
+    }
+
+    /* Active */
+
+    .icon-button:active:not(:disabled) {
+        box-shadow: var(--shadow-pressed);
+        transform: translateY(1px);
+    }
+
+    /* Focus */
+
+    .icon-button:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 3px;
+    }
+
+    /* Disabled */
+
+    .icon-button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+    }
+
+/* ========================================
+   Danger variant
+======================================== */
+
+.icon-button--danger {
+    color: #B34C4C;
+}
+
+    .icon-button--danger:hover:not(:disabled) {
+        border-color: rgba(215, 101, 101, 0.55);
+        background: rgba(215, 101, 101, 0.10);
+        color: #A83F3F;
+    }

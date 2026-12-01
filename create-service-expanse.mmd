@@ -1,0 +1,39 @@
+
+sequenceDiagram
+    actor Usuario as Usuário
+    participant Web as ServiceExpensesController
+    participant Mediator as IMediator
+    participant Handler as CreateServiceExpenseHandler
+    participant OrderRepo as IRepository<ServiceOrder>
+    participant Domain as ServiceExpense (Domain)
+    participant ExpenseRepo as IRepository<ServiceExpense>
+    participant UoW as IUnitOfWork
+
+    Usuario->>Web: POST /ServiceExpenses
+    Web->>Mediator: Send(command, cancellationToken)
+    Mediator->>Handler: Handle(command)
+
+    Handler->>OrderRepo: GetFirstOrDefaultAsync(specification)
+    OrderRepo-->>Handler: ServiceOrder
+
+    alt Ordem de serviço não encontrada
+        Handler-->>Mediator: OperationResult.NotFound()
+        Mediator-->>Web: Resultado NotFound
+        Web-->>Usuario: Operation<Guid>
+    else Ordem de serviço encontrada
+        Handler->>Domain: new ServiceExpense(...)
+        Domain->>Domain: Valida regras de domínio
+        Domain-->>Handler: ServiceExpense
+
+        Handler->>ExpenseRepo: AddAsync(expense)
+        ExpenseRepo-->>Handler: Concluído
+
+        Handler->>UoW: SaveChangesAsync()
+        UoW-->>Handler: Concluído
+
+        Handler-->>Mediator: OperationResult.Created(expense.Id)
+        Mediator-->>Web: Resultado Created
+
+        Web->>Web: Define Location header
+        Web-->>Usuario: Operation<Guid>
+    end

@@ -1,0 +1,65 @@
+.form-choice {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+}
+
+    .form-choice input {
+        appearance: none;
+        display: grid;
+        place-content: center;
+        flex: 0 0 19px;
+        width: 19px;
+        height: 19px;
+        margin: 0;
+        background: var(--control-background);
+        border: 1px solid var(--control-border);
+        border-radius: 5px;
+        box-shadow: var(--control-shadow);
+        cursor: pointer;
+        transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+        .form-choice input[type="radio"] {
+            border-radius: 50%;
+        }
+
+        .form-choice input::before {
+            content: "";
+            width: 9px;
+            height: 9px;
+            background: var(--color-primary);
+            border-radius: 2px;
+            transform: scale(0);
+            transition: transform var(--transition-fast);
+        }
+
+        .form-choice input[type="radio"]::before {
+            border-radius: 50%;
+        }
+
+        .form-choice input:checked {
+            border-color: var(--color-primary);
+        }
+
+            .form-choice input:checked::before {
+                transform: scale(1);
+            }
+
+        .form-choice input:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 3px;
+        }
+
+        .form-choice input:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+    .form-choice:has(input:disabled) {
+        opacity: 0.65;
+        cursor: not-allowed;
+    }

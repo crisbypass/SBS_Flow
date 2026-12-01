@@ -1,0 +1,87 @@
+.unavailable-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    box-sizing: border-box;
+    padding: var(--space-6);
+    background: var(--color-background);
+}
+
+.unavailable-page__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 32rem;
+    box-sizing: border-box;
+    padding: var(--space-10);
+    gap: var(--space-4);
+    text-align: center;
+    background: var(--surface-metallic);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-elevated);
+}
+
+.unavailable-page__brand {
+    margin-bottom: var(--space-3);
+    color: var(--color-primary);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.unavailable-page__content h1 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+}
+
+.unavailable-page__content p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-md);
+    line-height: 1.6;
+}
+
+.unavailable-page__retry {
+    margin-top: var(--space-3);
+    min-width: 180px;
+}
+
+.unavailable-page__login {
+    margin-top: var(--space-2);
+    color: var(--color-primary-hover);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+    .unavailable-page__login:hover {
+        color: var(--color-text);
+        text-decoration: underline;
+    }
+
+    .unavailable-page__login:focus-visible {
+        outline: none;
+        border-radius: var(--radius-sm);
+        box-shadow: var(--focus-ring);
+    }
+
+@media (max-width: 480px) {
+    .unavailable-page {
+        padding: var(--space-4);
+    }
+
+    .unavailable-page__content {
+        padding: var(--space-8) var(--space-5);
+    }
+
+        .unavailable-page__content h1 {
+            font-size: var(--font-size-xl);
+        }
+}

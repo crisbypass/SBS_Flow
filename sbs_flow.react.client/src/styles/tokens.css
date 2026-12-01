@@ -1,0 +1,105 @@
+
+:root {
+    /* =========================================
+       Colors
+       ========================================= */
+
+    --color-primary: #7FA9D6;
+    --color-primary-hover: #6F99C6;
+    --color-primary-soft: #DCE8F5;
+    --color-background: #F5F7FA;
+    --color-surface: #FFFFFF;
+    --color-surface-secondary: #EEF2F6;
+    --color-text: #263445;
+    --color-text-secondary: #687789;
+    --color-border: #D9E1EA;
+    --color-success: #3D9B72;
+    --color-warning: #D9A441;
+    --color-danger: #D76565;
+    --color-info: #5796CC;
+    /* =========================================
+       Metallic surfaces
+       ========================================= */
+
+    --surface-metallic: linear-gradient( 145deg, #FFFFFF, #E8EDF3 );
+    --surface-metallic-blue: linear-gradient( 145deg, #8FB7E0, #6F99C6 );
+    --surface-inset: #EEF2F6;
+    /* =========================================
+       3D shadows: inset
+       ========================================= */
+
+    --shadow-inset: inset 4px 4px 8px rgba(40, 60, 80, 0.13), inset -4px -4px 8px rgba(255, 255, 255, 0.95);
+    /* =========================================
+       3D shadows: raised
+       ========================================= */
+
+    --shadow-soft: 6px 6px 12px rgba(40, 60, 80, 0.15), -6px -6px 12px rgba(255, 255, 255, 0.95);
+    --shadow-raised-hover: 8px 8px 16px rgba(40, 60, 80, 0.17), -8px -8px 16px rgba(255, 255, 255, 0.95);
+    --shadow-pressed: inset 3px 3px 7px rgba(40, 60, 80, 0.18), inset -3px -3px 7px rgba(255, 255, 255, 0.85);
+    /* =========================================
+       3D shadows: elevated surfaces
+       ========================================= */
+
+    --shadow-elevated: 9px 9px 20px rgba(40, 60, 80, 0.14), -9px -9px 20px rgba(255, 255, 255, 0.90);
+    --shadow-modal: 14px 14px 30px rgba(30, 50, 75, 0.20), -8px -8px 22px rgba(255, 255, 255, 0.90);
+    /* =========================================
+       Border radius
+       ========================================= */
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+    /* =========================================
+       Spacing
+       ========================================= */
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    /* =========================================
+       Typography
+       ========================================= */
+
+    --font-family-base: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    /* =========================================
+       Motion
+       ========================================= */
+
+    --transition-fast: 150ms ease;
+    --transition-normal: 200ms ease;
+    --transition-interaction: 180ms ease;
+    /* =========================================
+       Form controls
+       ========================================= */
+
+    --control-height: 44px;
+    --control-radius: var(--radius-md);
+    --control-background: var(--surface-inset);
+    --control-border: var(--color-border);
+    --control-shadow: var(--shadow-inset);
+    /* =========================================
+       Focus
+       ========================================= */
+
+    --focus-ring: 0 0 0 3px rgba(127, 169, 214, 0.24);
+    /* =========================================
+       Layout
+       ========================================= */
+
+    --sidebar-width: 250px;
+    --sidebar-width-collapsed: 72px;
+    --content-max-width: 1600px;
+}

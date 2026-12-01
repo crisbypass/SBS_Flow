@@ -1,0 +1,39 @@
+
+sequenceDiagram
+    actor Usuario as Usuário
+    participant Web as ServiceOrdersController
+    participant Mediator as IMediator
+    participant Handler as CreateServiceOrderHandler
+    participant CustomerRepo as IRepository<Customer>
+    participant Domain as ServiceOrder (Domain)
+    participant OrderRepo as IRepository<ServiceOrder>
+    participant UoW as IUnitOfWork
+
+    Usuario->>Web: POST /ServiceOrders
+    Web->>Mediator: Send(command, cancellationToken)
+    Mediator->>Handler: Handle(command)
+
+    Handler->>CustomerRepo: GetFirstOrDefaultAsync(specification)
+    CustomerRepo-->>Handler: Customer
+
+    alt Cliente não encontrado
+        Handler-->>Mediator: OperationResult.NotFound()
+        Mediator-->>Web: Resultado NotFound
+        Web-->>Usuario: Operation<Guid>
+    else Cliente encontrado
+        Handler->>Handler: Gera número da OS
+        Handler->>Domain: new ServiceOrder(...)
+        Domain->>Domain: Valida regras de domínio
+        Domain-->>Handler: ServiceOrder
+
+        Handler->>OrderRepo: AddAsync(order)
+        OrderRepo-->>Handler: Concluído
+
+        Handler->>UoW: SaveChangesAsync()
+        UoW-->>Handler: Concluído
+
+        Handler-->>Mediator: OperationResult.Created(order.Id)
+        Mediator-->>Web: Resultado Created
+        Web->>Web: Define Location header
+        Web-->>Usuario: Operation<Guid>
+    end

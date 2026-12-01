@@ -1,0 +1,47 @@
+
+flowchart TB
+    User((Usuário))
+
+    subgraph SBSFlow["SBS.Flow"]
+        subgraph Customers["Customers"]
+            C1([Create Customer])
+            C2([Update Customer])
+            C3([Delete Customer])
+            C4([Get Customers paginated])
+            C5([Get Customer by Id])
+        end
+
+        subgraph ServiceOrders["Service Orders"]
+            SO1([Create Service Order])
+            SO2([Update Service Order])
+            SO3([Delete Service Order])
+            SO4([Get Service Orders paginated])
+            SO5([Get Service Order by Id])
+        end
+
+        subgraph Expenses["Service Expenses"]
+            E1([Create Expense])
+            E2([Update Expense])
+            E3([Delete Expense])
+            E4([Get Expenses paginated])
+            E5([Get Expense by Id])
+        end
+    end
+
+    User --> C1
+    User --> C2
+    User --> C3
+    User --> C4
+    User --> C5
+
+    User --> SO1
+    User --> SO2
+    User --> SO3
+    User --> SO4
+    User --> SO5
+
+    User --> E1
+    User --> E2
+    User --> E3
+    User --> E4
+    User --> E5

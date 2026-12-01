@@ -1,0 +1,6 @@
+@import '../FormControl.css';
+
+.form-control--textarea {
+    min-height: 110px;
+    resize: vertical;
+}

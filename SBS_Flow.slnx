@@ -1,0 +1,31 @@
+<Solution>
+  <Folder Name="/documentos/" />
+  <Folder Name="/documentos/uml/" />
+  <Folder Name="/documentos/uml/architecture/">
+    <File Path="architecture.mmd" />
+  </Folder>
+  <Folder Name="/documentos/uml/classes/">
+    <File Path="domain-model.mmd" />
+  </Folder>
+  <Folder Name="/documentos/uml/sequence/">
+    <File Path="create-customer.mmd" />
+    <File Path="create-service-expanse.mmd" />
+    <File Path="create-service-order.mmd" />
+  </Folder>
+  <Folder Name="/documentos/uml/use-cases/">
+    <File Path="use-cases.mmd" />
+  </Folder>
+  <Folder Name="/front/">
+    <Project Path="SBS_Flow.react.client/sbs_flow.react.client.esproj">
+      <Build />
+      <Deploy />
+    </Project>
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="SBS_Flow.Application/SBS_Flow.Application.csproj" />
+    <Project Path="SBS_Flow.Domain/SBS_Flow.Domain.csproj" />
+    <Project Path="SBS_Flow.Infrastructure/SBS_Flow.Infrastructure.csproj" />
+    <Project Path="SBS_Flow/SBS_Flow.Web.csproj" />
+  </Folder>
+  <Project Path="SBS_Flow.Tests/SBS_Flow.Tests.csproj" Id="5d7e17d1-fd07-43b8-b44a-9c1952493ac1" />
+</Solution>

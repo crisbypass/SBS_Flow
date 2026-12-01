@@ -1,0 +1,128 @@
+
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    min-width: 320px;
+    min-height: 100%;
+    font-family: var(--font-family-base);
+    font-size: 16px;
+    color: var(--color-text);
+    background: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--color-background);
+}
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: var(--font-family-base);
+}
+
+button,
+input,
+select,
+textarea {
+    font-size: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+    button:disabled {
+        cursor: not-allowed;
+    }
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+::selection {
+    color: var(--color-text);
+    background: var(--color-primary-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ========================================
+   Scrollbars
+======================================== */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--control-border) var(--control-background);
+}
+
+    *::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+    }
+
+    *::-webkit-scrollbar-track {
+        background: var(--control-background);
+        border: 1px solid var(--control-border);
+        border-radius: var(--control-radius);
+        box-shadow: var(--control-shadow);
+    }
+
+    *::-webkit-scrollbar-thumb {
+        background: var(--color-surface-secondary);
+        border: 2px solid var(--control-background);
+        border-radius: var(--control-radius);
+        box-shadow: var(--control-shadow);
+    }
+
+        *::-webkit-scrollbar-thumb:hover {
+            background: var(--control-border);
+        }
+
+    *::-webkit-scrollbar-button {
+        display: initial;
+        width: 12px;
+        height: 12px;
+        background: var(--control-background);
+    }
+
+    *::-webkit-scrollbar-corner {
+        background: var(--control-background);
+    }

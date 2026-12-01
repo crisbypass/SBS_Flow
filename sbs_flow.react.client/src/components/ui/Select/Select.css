@@ -1,0 +1,5 @@
+@import '../FormControl.css';
+
+.form-control--select {
+    cursor: pointer;
+}

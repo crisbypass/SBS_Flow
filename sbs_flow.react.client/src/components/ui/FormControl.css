@@ -1,0 +1,36 @@
+/* ========================================
+   Form control
+======================================== */
+
+.form-control {
+    width: 100%;
+    min-height: var(--control-height);
+    padding: 10px 14px;
+    color: var(--color-text);
+    background: var(--control-background);
+    border: 1px solid var(--control-border);
+    border-radius: var(--control-radius);
+    box-shadow: var(--control-shadow);
+    outline: none;
+    transition: border-color var(--transition-interaction), box-shadow var(--transition-interaction), background var(--transition-interaction);
+}
+
+    .form-control::placeholder {
+        color: var(--color-text-secondary);
+        opacity: 0.75;
+    }
+
+    .form-control:focus-visible {
+        border-color: var(--color-primary);
+    }
+
+    .form-control:disabled {
+        color: var(--color-text-secondary);
+        background: var(--color-surface-secondary);
+        opacity: 0.65;
+        cursor: not-allowed;
+    }
+
+    .form-control[aria-invalid="true"] {
+        border-color: var(--color-danger);
+    }

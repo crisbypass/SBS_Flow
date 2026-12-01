@@ -1,0 +1,38 @@
+.login-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    width: 100%;
+    box-sizing: border-box;
+    padding: var(--space-8);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    background: var(--surface-metallic);
+    box-shadow: var(--shadow-elevated);
+}
+
+.login-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+    .login-header h1 {
+        margin: 0;
+        color: var(--color-text);
+        font-size: var(--font-size-2xl);
+        font-weight: 700;
+    }
+
+    .login-header p {
+        margin: 0;
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+@media (max-width: 480px) {
+    .login-panel {
+        padding: var(--space-6);
+        border-radius: var(--radius-lg);
+    }
+}

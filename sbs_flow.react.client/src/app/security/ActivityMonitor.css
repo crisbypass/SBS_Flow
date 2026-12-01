@@ -1,0 +1,151 @@
+
+.activity-monitor-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-5);
+    /* Mesmo padrão de transparência dos demais modais */
+    background: rgba(38, 52, 69, 0.16);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    animation: activity-monitor-fade-in 180ms ease-out;
+}
+
+.activity-monitor-dialog {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: var(--space-8);
+    color: var(--color-text);
+    background: var(--surface-metallic);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-modal);
+    text-align: center;
+    animation: activity-monitor-dialog-in 220ms ease-out;
+}
+
+.activity-monitor-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: var(--space-4);
+    color: var(--color-primary-hover);
+    background: var(--color-primary-soft);
+    border: 1px solid rgba(127, 169, 214, 0.25);
+    border-radius: 50%;
+    font-size: 1.75rem;
+    box-shadow: var(--shadow-soft);
+}
+
+.activity-monitor-title {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.activity-monitor-message {
+    margin: var(--space-3) 0 var(--space-6);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+}
+
+.activity-monitor-countdown {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: var(--space-6);
+    padding: var(--space-5);
+    background: var(--surface-inset);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-inset);
+}
+
+.activity-monitor-countdown-value {
+    color: var(--color-primary-hover);
+    font-size: 2.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.activity-monitor-countdown-label {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.activity-monitor-actions {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: var(--space-3);
+}
+
+    .activity-monitor-actions .btn {
+        width: 100%;
+    }
+
+@keyframes activity-monitor-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes activity-monitor-dialog-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .activity-monitor-overlay {
+        padding: var(--space-4);
+    }
+
+    .activity-monitor-dialog {
+        padding: var(--space-6) var(--space-5);
+    }
+
+    .activity-monitor-title {
+        font-size: var(--font-size-lg);
+    }
+
+    .activity-monitor-countdown-value {
+        font-size: 2.375rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .activity-monitor-overlay,
+    .activity-monitor-dialog {
+        animation: none;
+    }
+}

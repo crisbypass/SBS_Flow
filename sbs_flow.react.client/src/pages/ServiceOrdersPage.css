@@ -1,0 +1,175 @@
+.service-orders-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    width: 100%;
+    max-width: var(--content-max-width);
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: var(--space-8);
+}
+
+.service-orders-page__content {
+    min-width: 0;
+    padding: var(--space-6);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: var(--radius-xl);
+    background: var(--surface-metallic);
+    box-shadow: var(--shadow-elevated);
+}
+
+.service-orders-page__feedback {
+    display: flex;
+    min-height: 220px;
+    align-items: center;
+    justify-content: center;
+}
+
+.service-orders-page__delete-error {
+    margin-bottom: var(--space-4);
+}
+
+.service-orders-page__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.service-orders-page__number {
+    color: var(--color-primary);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.service-orders-page__description {
+    display: flex;
+    min-width: 150px;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+    .service-orders-page__description strong {
+        color: var(--color-text);
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .service-orders-page__description span {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-xs);
+        overflow-wrap: anywhere;
+    }
+
+.service-orders-page__status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.service-orders-page__status--pending {
+    border-color: rgba(184, 128, 35, 0.25);
+    background: rgba(220, 169, 75, 0.13);
+    color: #91651d;
+}
+
+.service-orders-page__status--in-progress {
+    border-color: rgba(52, 119, 180, 0.25);
+    background: rgba(70, 139, 201, 0.12);
+    color: #28669c;
+}
+
+.service-orders-page__status--completed {
+    border-color: rgba(52, 135, 91, 0.25);
+    background: rgba(67, 160, 109, 0.12);
+    color: #28764b;
+}
+
+.service-orders-page__status--cancelled {
+    border-color: rgba(174, 73, 73, 0.25);
+    background: rgba(190, 65, 65, 0.09);
+    color: #a33d3d;
+}
+
+.service-orders-page__status--unknown {
+    border-color: var(--color-border);
+    background: var(--surface-inset);
+    color: var(--color-text-secondary);
+}
+
+.service-orders-page__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    white-space: nowrap;
+}
+
+.service-orders-page__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid rgba(217, 225, 234, 0.8);
+}
+
+    .service-orders-page__pagination span {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+@media (max-width: 760px) {
+    .service-orders-page__description {
+        min-width: 0;
+        text-align: right;
+    }
+
+    .service-orders-page__actions {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+    .service-orders-page {
+        padding: var(--space-4);
+        gap: var(--space-4);
+    }
+
+    .service-orders-page__content {
+        padding: var(--space-4);
+    }
+
+    .service-orders-page__summary {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .service-orders-page__pagination {
+        gap: var(--space-2);
+    }
+
+        .service-orders-page__pagination > * {
+            flex: 1;
+        }
+}
+
+@media (max-width: 380px) {
+    .service-orders-page__description {
+        text-align: left;
+    }
+
+    .service-orders-page__actions {
+        justify-content: flex-start;
+    }
+}

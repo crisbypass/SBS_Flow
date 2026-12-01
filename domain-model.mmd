@@ -1,0 +1,65 @@
+
+classDiagram
+    direction TB
+
+    class Customer {
+        +Guid Id
+        +string Name
+        +string? Phone
+        +string? Email
+        +DateTimeOffset CreatedAt
+        -Customer()
+        +Customer(name, phone, email)
+        +Update(name, phone, email)
+        -Normalize(value)
+    }
+
+    class ServiceOrder {
+        +Guid Id
+        +string Number
+        +Guid CustomerId
+        +Customer Customer
+        +string Description
+        +string? Location
+        +DateTimeOffset CreatedAt
+        +DateTimeOffset? ScheduledAt
+        +DateTimeOffset? CompletedAt
+        +ServiceOrderStatus Status
+        +decimal EstimatedAmount
+        +decimal? FinalAmount
+        -ServiceOrder()
+        +ServiceOrder(number, customerId, description, location, scheduledAt, estimatedAmount)
+        +UpdateDetails(description, location, scheduledAt, estimatedAmount)
+        +Start()
+        +Complete(finalAmount)
+        +Cancel()
+        -EnsureOpen()
+        -ValidateDescription(description)
+        -ValidateAmount(amount)
+        -Normalize(value)
+    }
+
+    class ServiceExpense {
+        +Guid Id
+        +Guid ServiceOrderId
+        +ServiceOrder ServiceOrder
+        +string Description
+        +string Category
+        +decimal Amount
+        +DateTimeOffset IncurredAt
+        -ServiceExpense()
+        +ServiceExpense(serviceOrderId, description, category, amount, incurredAt)
+        +Update(description, category, amount, incurredAt)
+    }
+
+    class ServiceOrderStatus {
+        <<enumeration>>
+        Pending
+        InProgress
+        Completed
+        Cancelled
+    }
+
+    Customer "1" <-- "0..*" ServiceOrder : CustomerId
+    ServiceOrder "1" <-- "0..*" ServiceExpense : ServiceOrderId
+    ServiceOrder --> ServiceOrderStatus : Status

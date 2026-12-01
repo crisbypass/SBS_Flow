@@ -1,0 +1,15 @@
+flowchart TB
+    React["sbs_flow.react.client"]
+
+    Web["SBS.Flow.Web"]
+    Application["SBS.Flow.Application"]
+    Domain["SBS.Flow.Domain"]
+    Infrastructure["SBS.Flow.Infrastructure"]
+
+    React -->|HTTP| Web
+
+    Web --> Application
+    Web --> Infrastructure
+
+    Application --> Domain
+    Infrastructure --> Application

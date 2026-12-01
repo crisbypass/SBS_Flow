@@ -1,0 +1,29 @@
+
+sequenceDiagram
+    actor Usuario as Usuário
+    participant Web as CustomersController
+    participant Mediator as IMediator
+    participant Handler as CreateCustomerHandler
+    participant Domain as Customer (Domain)
+    participant Repository as IRepository<Customer>
+    participant UoW as IUnitOfWork
+
+    Usuario->>Web: POST /Customers
+    Web->>Mediator: Send(command, cancellationToken)
+    Mediator->>Handler: Handle(command)
+
+    Handler->>Domain: new Customer(name, phone, email)
+    Domain->>Domain: Valida e normaliza dados
+    Domain-->>Handler: Customer
+
+    Handler->>Repository: AddAsync(customer)
+    Repository-->>Handler: Concluído
+
+    Handler->>UoW: SaveChangesAsync()
+    UoW-->>Handler: Concluído
+
+    Handler-->>Mediator: OperationResult.Created(customer.Id)
+    Mediator-->>Web: Resultado Created
+
+    Web->>Web: Define Location header
+    Web-->>Usuario: Operation<Guid>

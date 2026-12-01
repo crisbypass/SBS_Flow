@@ -1,0 +1,101 @@
+
+.service-expense-modal__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    background: rgba(38, 52, 69, 0.16);
+    overflow-y: auto;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.service-expense-modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100vh - var(--space-8));
+    max-height: calc(100dvh - var(--space-8));
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: var(--space-6);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: var(--radius-xl);
+    background: var(--surface-metallic);
+    box-shadow: var(--shadow-modal);
+}
+
+.service-expense-modal__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+    .service-expense-modal__header h2 {
+        margin: 0;
+        color: var(--color-text);
+        font-size: var(--font-size-xl);
+        font-weight: 700;
+    }
+
+    .service-expense-modal__header p {
+        margin: var(--space-2) 0 0;
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
+        line-height: 1.5;
+    }
+
+.service-expense-modal__field {
+    margin-bottom: var(--space-4);
+}
+
+    .service-expense-modal__field .form-control {
+        box-sizing: border-box;
+    }
+
+.service-expense-modal__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+}
+
+.service-expense-modal__root-error {
+    margin-top: var(--space-2);
+}
+
+.service-expense-modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: 1px solid rgba(217, 225, 234, 0.8);
+}
+
+@media (max-width: 480px) {
+    .service-expense-modal__backdrop {
+        padding: var(--space-3);
+    }
+
+    .service-expense-modal {
+        max-height: calc(100vh - var(--space-6));
+        max-height: calc(100dvh - var(--space-6));
+        padding: var(--space-5);
+    }
+
+    .service-expense-modal__row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .service-expense-modal__actions {
+        flex-direction: column-reverse;
+    }
+
+        .service-expense-modal__actions .btn {
+            width: 100%;
+        }
+}
